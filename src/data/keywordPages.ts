@@ -1,3 +1,4 @@
+import { KEEP_KW_SLUGS } from "./keepList";
 import { SITE_URL as SITE, BRAND_NAME, WA_NUMBER } from "../siteConfig";
 import type { LangCode } from "../i18n";
 // SEO keyword landing pages. Single source of truth shared by the SPA router
@@ -945,7 +946,7 @@ const RAW_KEYWORD_PAGES: KeywordPage[] = [
 // or lists the same <loc> in the sitemap twice.
 export const KEYWORD_PAGES: KeywordPage[] = RAW_KEYWORD_PAGES
   .map((p) => ({ ...p, lang: p.lang ?? ("de" as LangCode) }))
-  .filter((p, i, a) => a.findIndex((x) => x.slug === p.slug) === i);
+  .filter((p, i, a) => a.findIndex((x) => x.slug === p.slug) === i).filter((p) => KEEP_KW_SLUGS.has(p.slug));
 
 export function getKeywordPage(slug: string): KeywordPage | undefined {
   return KEYWORD_PAGES.find((p) => p.slug === slug);
